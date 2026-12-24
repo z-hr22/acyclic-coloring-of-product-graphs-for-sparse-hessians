@@ -1,0 +1,18 @@
+graph,description,m,P-1,H-1,P-2,H-2
+A1,External linear elasticity,2,10,10.25,10,9.875
+A2,Sparse tutorial,2,6,6,6,6
+A3,2D Euler beam,3,6,6,6,6
+A4,Nitsche fracture,3,73.875,77.25,68.625,72.5
+A5,3D hyperelasticity,3,27.375,27.125,27,26.25
+A6,NCM metamaterial,3,25.875,26,24,26
+B1,Linear elasticity,2,10,10.75,10,10
+B2,Nonlinear perforated plate,2,10,10.75,10,9.875
+B3,Soft hydrogel,2,10,10.125,10,10
+B4,3D contact,3,30,30.25,27.375,29
+B5,3D elastodynamics,3,24.75,25,24,24
+C1,Surface advection–diffusion,2,10.75,11,10,10
+C2,Heat exchange,2,10,10.875,10,10
+C3,Thermal-shock fracture,2,10,11,10,10
+D1,Quasistatic fracture,3,67.125,69.25,58.875,65
+D2,Interface-clique neural operator,3,732,732,732,732
+D3,Supplied-mesh neural operator,3,28.5,28.25,27,27.25

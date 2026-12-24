@@ -1,0 +1,5 @@
+dataset,cases,stage,mean_reduction_pct,P_fewer,equal,P_more
+PGLib,66,Initialization,3.28,34,31,1
+PGLib,66,Initialization and color reduction,3.42,26,38,2
+Tatva,17,Initialization,2.65,12,3,2
+Tatva,17,Initialization and color reduction,1.39,5,9,3
