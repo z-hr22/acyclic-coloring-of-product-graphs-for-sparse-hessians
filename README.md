@@ -4,49 +4,80 @@ Haoran Zhang, Ziyou Zhang, and Qianchuan Zhao
 
 This repository reproduces Tables 5.1–5.3. We study acyclic coloring for sparse Hessians whose variable graphs are lexicographic products of the form $G \circ K_m$ or admit a cover of this form.
 
-[H](code/H.py) colors the product graph directly. [P](code/P.py) applies H to the base graph $G$ and lifts each color to a block of $m$ colors.
+We combine established techniques for greedy acyclic coloring into a method H for general graphs. H uses incidence-degree (ID) and smallest-last (SL) orderings. It keeps the best of several initial greedy colorings, then tries to reduce the color count by restarting with successively smaller fixed palettes.
 
-All 83 input graphs are included. Use Python 3.12 and run commands from the folder containing this README.
+We compare two ways of coloring the same product graph.
+
+- **Direct H** ([H.py](code/H.py)) runs H on the product graph $G \circ K_m$.
+- **P** ([P.py](code/P.py)) runs H on the base graph $G$ and lifts each base color to a complete block of $m$ colors.
+
+Both methods use the same coloring rules and attempt budgets so we can study how exploiting the product structure affects the number of colors used.
+
+All 83 input graphs are included. Use Python 3.12 and run the commands from the repository root.
 
 ## Recalculate the tables from the archive
 
-This uses the [1,328 saved runs](results/runs.csv) and the Python standard library.
+Recalculate Tables 5.1–5.3 from the [1,328 archived runs](results/runs.csv) using only the Python standard library.
 
 ```sh
-python code/summarize.py --out work/tables
+python code/summarize.py
 ```
 
-In Spyder, open [code/summarize.py](code/summarize.py) and press **F5** with no arguments. The default output goes to `work/recalculated/`.
+The tables are saved in `work/recalculated/`.
 
 ## Run the experiments
 
-Install the dependencies once in the Python environment you use for coloring.
+Install the dependencies for coloring.
 
 ```sh
 python -m pip install -r requirements.txt
 ```
 
-**Try two graphs.** Run `python code/run.py` or press **F5** in [code/run.py](code/run.py). The first run compiles the coloring routines. Each method runs eight times per graph.
+### Run two examples
+
+```sh
+python code/run.py
+```
+
+The first run compiles the coloring routines. Each method runs eight times on each of the two graphs. The expected mean color counts are shown below.
 
 | Graph | Initial P-1 | Initial H-1 | Final P-2 | Final H-2 |
 | --- | ---: | ---: | ---: | ---: |
 | 4601_goc | 8 | 7.875 | 6 | 7 |
 | A2 | 6 | 6 | 6 | 6 |
 
-Check `work/example/summary/` for the 32 records and these mean counts. Color vectors and logs go to `work/example/raw/`. Repeated runs create `example_2/`, `example_3/`, and so on.
+Color vectors and logs are saved in `work/example/raw/`. The 32 run records and their summaries are saved in `work/example/summary/`.
 
-**Run all 83 graphs.** In Spyder, set `CASES = "all"` in `code/run.py`. From a terminal, run both commands below. Each `--out` needs a fresh directory.
+### Run all 83 graphs
 
 ```sh
 python code/run.py --all --jobs 4 --out work/full
+```
+
+This runs both methods with four worker processes and saves color vectors and logs in `work/full/`.
+
+```sh
 python code/summarize.py --raw work/full --out work/full-summary
 ```
 
-**Run H and P separately.** Press **F5** in [H.py](code/H.py) and [P.py](code/P.py). Combine the first default runs with the following command.
+The run records and Tables 5.1–5.3 are saved in `work/full-summary/`.
+
+### Run H and P separately
+
+```sh
+python code/H.py
+python code/P.py
+```
+
+Both commands use the same two examples as `code/run.py`. H saves its results in `work/H/` and P in `work/P/`. Combine the two sets of runs with the following command.
 
 ```sh
 python code/summarize.py --raw work/H/raw work/P/raw --out work/paired
 ```
+
+The combined results are saved in `work/paired/`.
+
+Commands without arguments create a numbered directory on repeat runs (for example, `work/H_2/`). Use the corresponding paths when combining later runs. Each explicit `--out` path must be a new directory.
 
 ## Check the results
 
