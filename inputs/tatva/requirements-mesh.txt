@@ -1,0 +1,3 @@
+# Optional. Only needed to regenerate 13 Tatva-derived graphs.
+numpy==2.5.5
+gmsh==4.15.2
