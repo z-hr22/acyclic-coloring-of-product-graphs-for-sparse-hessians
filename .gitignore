@@ -1,0 +1,28 @@
+# Local experiments, summaries and downloaded source archives
+/work/
+
+# Python and Numba
+__pycache__/
+*.py[cod]
+*.nbc
+*.nbi
+.numba_cache/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Local environments and settings
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+.spyproject/
+.spyderproject/
+.spyder-py3/
+.vscode/
+.idea/
+
+# Desktop metadata
+.DS_Store
+Thumbs.db
+desktop.ini
